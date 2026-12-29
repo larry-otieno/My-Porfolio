@@ -9,7 +9,7 @@ export const site = {
   role: 'Frontend Engineer • Security & Forensics',
   tagline: 'Secure, polished interfaces built with a defensible engineering mindset.',
   description:
-    'Fourth-year Computer Security and Forensics student at Kabarak University, finishing my degree with hands-on full-stack and frontend architecture experience in Next.js, React and TypeScript.',
+    'Computer Security and Forensics graduate from Kabarak University with hands-on full-stack and frontend architecture experience in Next.js, React and TypeScript.',
   university: 'Kabarak University',
   location: 'Nairobi, Kenya',
   timezone: 'EAT (UTC+3)',
@@ -146,6 +146,11 @@ export const skillGroups = [
 
 export const certifications = [
   {
+    title: 'Executive Tech Virtual Assistant',
+    issuer: 'Virtually Versed Africa',
+    note: 'Professional certification in executive virtual assistance and technology-enabled remote support.',
+  },
+  {
     title: 'Diploma in Cyber Security (NIST CSF 2.0) & Cloud Security (CSA v5)',
     issuer: 'Professional development',
     note: 'Security governance, cloud security, and structured cyber risk management fundamentals.',
@@ -158,7 +163,7 @@ export const certifications = [
   {
     title: 'B.Sc. Computer Security and Forensics',
     issuer: 'Kabarak University',
-    note: 'Expected completion in 2026 with strong emphasis on secure systems, digital forensics, and network security.',
+    note: 'Completed with strong emphasis on secure systems, digital forensics, and network security.',
   },
 ] as const;
 
@@ -182,10 +187,10 @@ export const timeline = [
       'Worked as an ICT Intern with the National Gender and Equality Commission, handling helpdesk support, backups, device inventory, and troubleshooting across desktop and network systems.',
   },
   {
-    period: '2025–2026',
-    title: 'Full-stack product and security work',
+    period: '2026',
+    title: 'Degree completed and professional development',
     detail:
-      'Built full-stack platforms and security-focused web apps with a strong frontend emphasis, including RBAC, MFA, payment integrations, and secure API work across multiple projects.',
+      'Completed the B.Sc. in Computer Security and Forensics and continued building full-stack platforms and security-focused web apps with a strong frontend emphasis.',
   },
 ] as const;
 
