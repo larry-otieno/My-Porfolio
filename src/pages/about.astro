@@ -8,7 +8,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 <BaseLayout
   title="About"
-  description={`Background, education and certifications of ${site.name}, Computer Security and Forensics graduate from ${site.university}.`}
+  description={`Full-stack development, cybersecurity and applied AI projects, ICT support experience, education, and technical virtual assistant training for ${site.name}.`}
   ogType="profile"
 >
   <section class="section">
@@ -20,31 +20,34 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
       <div class="prose intro">
         <p>
-          I am a Computer Security and Forensics graduate from {site.university} in Kenya,
-          bringing hands-on full-stack development experience, particularly in frontend architecture using
-          Next.js, React and TypeScript.
+          I graduated from {site.university} on 18 December 2026 with a B.Sc. in Computer Security and
+          Forensics. My work brings together frontend-focused full-stack development, cybersecurity and
+          applied AI projects, and technical virtual assistant training.
         </p>
         <p>
-          My work sits between product design and defensive engineering: I enjoy building polished,
-          responsive user interfaces while making sure the system behind them has the right auth,
-          encryption, audit, and access controls from the start. That security-first mindset comes
-          from both my formal training and the practical problems I have worked on.
+          On contract with a two-person team, I built the frontend end-to-end and contributed roughly
+          half of the backend for a school and children’s home management platform that is live in
+          production. I also led development and architecture of SEMS, an exam-leak prevention system
+          whose stable baseline reached 469/469 passing tests, and contributed to PhishGuard-AI, a team
+          phishing URL detection project.
         </p>
         <p>
-          I am comfortable owning UI/UX design, REST API integration, and the implementation details
-          that make a product reliable and trustworthy. The <a class="link" href={`${base}/projects`}>projects page</a>
-          shows the kinds of problems I have been solving across frontend, security, and forensic work.
+          My experience also includes ICT helpdesk and systems support at the National Gender and
+          Equality Commission, along with completed executive technical virtual assistant training. I am
+          seeking early-career opportunities across software development, cybersecurity and applied AI,
+          and technical virtual assistance or ICT support. The
+          <a class="link" href={`${base}/projects`}>projects page</a> has more detail on my work.
         </p>
       </div>
     </div>
   </section>
 
   <!-- Timeline -->
-  <section class="section section-alt">
+  <section class="section section-alt" id="experience">
     <div class="shell-narrow">
       <header class="section-head reveal">
-        <p class="eyebrow">Education</p>
-        <h2 class="section-title">Timeline</h2>
+        <p class="eyebrow">Experience & education</p>
+        <h2 class="section-title">Career timeline</h2>
       </header>
 
       <ol class="timeline">
@@ -65,12 +68,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </section>
 
   <!-- Certifications -->
-  <section class="section">
+  <section class="section" id="credentials">
     <div class="shell">
       <header class="section-head reveal">
-        <p class="eyebrow">Credentials</p>
-        <h2 class="section-title">Certifications</h2>
-        <p class="lede">Completed alongside the degree.</p>
+        <p class="eyebrow">Education & credentials</p>
+        <h2 class="section-title">Education & certifications</h2>
+        <p class="lede">Education and professional development.</p>
       </header>
 
       <div class="cert-grid">
@@ -80,6 +83,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               <p class="cert-issuer">{cert.issuer}</p>
               <h3 class="cert-title">{cert.title}</h3>
               <p class="cert-note">{cert.note}</p>
+              {
+                'href' in cert && (
+                  <a
+                    class="link cert-verification"
+                    href={cert.href}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    Verify certificate
+                  </a>
+                )
+              }
             </div>
           ))
         }
@@ -266,6 +281,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     margin-top: 0.5rem;
     font-size: var(--text-sm);
     color: var(--text-secondary);
+  }
+
+  .cert-verification {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: var(--text-sm);
   }
 
   /* Principles ------------------------------------------------------------ */

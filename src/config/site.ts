@@ -6,10 +6,11 @@
 
 export const site = {
   name: 'Larry Otieno',
-  role: 'Frontend Engineer • Security & Forensics',
-  tagline: 'Secure, polished interfaces built with a defensible engineering mindset.',
+  role: 'Full-Stack Developer • Cybersecurity & AI • Technical VA',
+  shortRole: 'Developer • Security/AI • VA',
+  tagline: 'Software, security, and technical support grounded in practical experience.',
   description:
-    'Computer Security and Forensics graduate from Kabarak University with hands-on full-stack and frontend architecture experience in Next.js, React and TypeScript.',
+    'Computer Security and Forensics graduate (B.Sc., Kabarak University, 18 December 2026) with full-stack development, cybersecurity and applied AI project experience, ICT support experience, and executive technical virtual assistant training.',
   university: 'Kabarak University',
   location: 'Nairobi, Kenya',
   timezone: 'EAT (UTC+3)',
@@ -70,6 +71,36 @@ export const nav = [
   { label: 'Contact', href: '/contact' },
 ] as const;
 
+export const careerTracks = [
+  {
+    title: 'Full-Stack Development',
+    description:
+      'Frontend-focused product engineering across Next.js, React and TypeScript, with hands-on API and database work.',
+    evidence:
+      'Built a live 52-route school and children’s home platform as a full-stack developer on contract.',
+    href: '/projects/digital-evidence-analysis',
+    linkLabel: 'Explore the production platform',
+  },
+  {
+    title: 'Cybersecurity & AI',
+    description:
+      'Security engineering and forensics applied to real system workflows, alongside a team-built AI phishing detection project.',
+    evidence:
+      'SEMS reached 469/469 passing tests; PhishGuard-AI combines URL heuristics with model inference.',
+    href: '/projects',
+    linkLabel: 'Explore security and AI projects',
+  },
+  {
+    title: 'Technical Virtual Assistance',
+    description:
+      'Executive technical virtual assistant training complemented by hands-on ICT helpdesk and systems support experience.',
+    evidence:
+      'Completed the Launch & Land VA Bootcamp and supported staff at the National Gender and Equality Commission.',
+    href: '/about#experience',
+    linkLabel: 'View experience and training',
+  },
+] as const;
+
 /**
  * Skills are grouped by domain and deliberately carry no percentage score.
  * Self-assigned numbers ("Ethical Hacking 85%") read as invented to anyone
@@ -77,8 +108,8 @@ export const nav = [
  */
 export const skillGroups = [
   {
-    title: 'Frontend & UI/UX',
-    description: 'Designing and shipping polished, responsive interfaces with a security-first product mindset.',
+    title: 'Full-Stack Development',
+    description: 'Frontend-focused product development with practical backend, data, and delivery experience.',
     items: [
       'HTML5',
       'CSS3',
@@ -92,46 +123,17 @@ export const skillGroups = [
       'Zustand',
       'React Hook Form + Zod',
       'Recharts',
-      'Responsive UI design',
+      'Responsive/mobile-first design',
       'REST API integration (Axios)',
-    ],
-  },
-  {
-    title: 'Backend & APIs',
-    description: 'Building the application logic, auth flows and data access layers behind the UI.',
-    items: [
       'PHP 8 (OOP, PDO)',
       'RESTful API design',
       'Python (FastAPI)',
-      'Node.js',
+      'Node.js (Next.js SSR/API routes)',
       'MySQL',
       'PostgreSQL',
       'Schema design',
       'Migrations',
       'Query optimisation',
-    ],
-  },
-  {
-    title: 'Security & Forensics',
-    description: 'Engineering controls and investigating systems with a security and evidence mindset.',
-    items: [
-      'Authentication & MFA',
-      'JWT / RS256',
-      'Argon2id',
-      'AES-256-GCM',
-      'Audit logging',
-      'Threat modeling',
-      'Incident response',
-      'OWASP ZAP',
-      'Burp Suite',
-      'Autopsy',
-      'FTK',
-    ],
-  },
-  {
-    title: 'Systems & Tooling',
-    description: 'Shipping secure, maintainable systems with the expected DevSecOps workflow.',
-    items: [
       'Git',
       'GitHub Actions',
       'Docker',
@@ -142,68 +144,117 @@ export const skillGroups = [
       'CI/CD',
     ],
   },
+  {
+    title: 'Cybersecurity & Applied AI',
+    description: 'Applying security and forensic principles in software projects, with hands-on AI detection pipeline work.',
+    items: [
+      'Authentication & MFA',
+      'JWT / RS256',
+      'Argon2id',
+      'AES-256-GCM envelope encryption',
+      'SHA-256/HMAC hash-chain audit logging',
+      'Threat modeling',
+      'Incident response',
+      'OWASP ZAP',
+      'Burp Suite',
+      'Autopsy',
+      'FTK',
+      'URL normalisation and heuristic features',
+      'Python',
+      'pandas',
+      'scikit-learn',
+      'XGBoost',
+      'Streamlit',
+      'Flask',
+    ],
+  },
+  {
+    title: 'Technical Virtual Assistance & ICT Support',
+    description: 'Executive technical virtual assistant training backed by practical organizational IT support.',
+    items: [
+      'Executive technical virtual assistant training',
+      'Helpdesk support',
+      'Desktop, network and peripheral troubleshooting',
+      'Data backup and recovery',
+      'IT asset inventory',
+      'Device configuration',
+      'SQL Server Management Studio',
+    ],
+  },
 ] as const;
 
 export const certifications = [
   {
-    title: 'Executive Tech Virtual Assistant',
+    title: 'Launch & Land VA Bootcamp',
     issuer: 'Virtually Versed Africa',
-    note: 'Professional certification in executive virtual assistance and technology-enabled remote support.',
+    note: 'October 2026 cohort (19 October–1 November); completed 30 October 2026. Certificate No. VVA-2026-4BE3-U6A4.',
+    href: 'https://virtuallysaitore.com/verify/VVA-2026-4BE3-U6A4',
   },
   {
     title: 'Diploma in Cyber Security (NIST CSF 2.0) & Cloud Security (CSA v5)',
     issuer: 'Professional development',
-    note: 'Security governance, cloud security, and structured cyber risk management fundamentals.',
+    note: 'Cybersecurity and cloud security professional development.',
   },
   {
     title: 'IBM SkillsBuild Cybersecurity Certificate',
     issuer: 'IBM SkillsBuild',
-    note: 'In progress with focus on cybersecurity foundations and practical digital safety skills.',
+    note: 'In progress.',
   },
   {
     title: 'B.Sc. Computer Security and Forensics',
     issuer: 'Kabarak University',
-    note: 'Completed with strong emphasis on secure systems, digital forensics, and network security.',
+    note: 'Graduated 18 December 2026. Relevant coursework: Cybersecurity Fundamentals, Digital Forensics, Network Security, and Database Systems.',
   },
 ] as const;
 
 export const timeline = [
   {
-    period: '2023',
-    title: 'Foundation in security and computing',
+    period: 'October–December 2025',
+    title: 'ICT Intern — National Gender and Equality Commission',
     detail:
-      'Started the Computer Security and Forensics degree at Kabarak University, building a base in programming, networks, operating systems and systems thinking.',
+      'Provided helpdesk support, troubleshot desktop, network and peripheral issues, supported data backup and recovery, and managed IT asset inventory.',
   },
   {
-    period: '2024',
-    title: 'Specialisation in forensics and security engineering',
+    period: 'January–June 2026',
+    title: 'Full-Stack Developer (Contract) — Oasis of Peace',
     detail:
-      'Moved further into digital forensics, network security, secure systems design, and applied project work with a focus on practical engineering and evidence handling.',
+      'Built the frontend end-to-end and contributed roughly half of the backend in a two-person team for a school and children’s home management platform now live in production.',
   },
   {
-    period: '2025',
-    title: 'Industrial attachment and operations support',
+    period: 'May–July 2026',
+    title: 'Lead Developer & Architect — SEMS capstone',
     detail:
-      'Worked as an ICT Intern with the National Gender and Equality Commission, handling helpdesk support, backups, device inventory, and troubleshooting across desktop and network systems.',
+      'Built an exam-leak prevention system with forensic watermarking and strict access controls; the stable baseline reached 469/469 passing tests.',
   },
   {
-    period: '2026',
-    title: 'Degree completed and professional development',
+    period: 'October 2026',
+    title: 'Launch & Land VA Bootcamp',
     detail:
-      'Completed the B.Sc. in Computer Security and Forensics and continued building full-stack platforms and security-focused web apps with a strong frontend emphasis.',
+      'Completed executive technical virtual assistant training with Virtually Versed Africa on 30 October 2026.',
+  },
+  {
+    period: '18 December 2026',
+    title: 'B.Sc. Computer Security and Forensics — Kabarak University',
+    detail:
+      'Graduated with relevant coursework in cybersecurity fundamentals, digital forensics, network security, and database systems.',
   },
 ] as const;
 
 export const availability = [
   {
-    title: 'Frontend engineering',
+    title: 'Full-stack development',
     status: 'open' as const,
-    detail: 'Open to frontend and full-stack product roles where strong UX and security are both valued.',
+    detail: 'Seeking entry-level full-stack roles, with a frontend focus and security-minded approach.',
   },
   {
-    title: 'Security project collaboration',
+    title: 'Cybersecurity and applied AI',
     status: 'open' as const,
-    detail: 'Available for product security, secure app development, and digital forensics collaborations.',
+    detail: 'Seeking entry-level opportunities grounded in security engineering, forensics, and applied AI projects.',
+  },
+  {
+    title: 'Technical virtual assistance and ICT support',
+    status: 'open' as const,
+    detail: 'Seeking executive technical VA and ICT roles, drawing on completed training and NGEC helpdesk experience.',
   },
   {
     title: 'Referee details',

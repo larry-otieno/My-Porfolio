@@ -1,6 +1,6 @@
 ---
 title: Oasis of Peace
-summary: Full-stack platform for a school and children’s home, serving a public marketing site, parent portal and role-based staff dashboard from one codebase.
+summary: Live school and children’s home management platform with a public website, parent portal, and six-role staff dashboard built from one codebase.
 order: 5
 featured: true
 year: '2026'
@@ -16,7 +16,7 @@ St. Mary Magdalene Oasis of Peace needed a single platform to serve three differ
 
 ## Approach
 
-I owned the frontend end-to-end and contributed significantly to the backend architecture in a two-person team:
+I was contracted from January to June 2026 in a two-person team, owning the frontend end-to-end and contributing roughly half of the backend:
 
 - **Frontend architecture** — built the full Next.js 16 / React 19 / TypeScript interface across 17 feature modules, 52 routes, 26 dashboard pages and roughly 200 components.
 - **User-scoped experience** — implemented dark mode and cookie-consent-gated GA4 analytics, making the product usable without compromising privacy expectations.
@@ -32,4 +32,4 @@ I owned the frontend end-to-end and contributed significantly to the backend arc
 
 ## Status
 
-Completed as a full-stack production-style platform for a real organisation. The code is in a private repository, but the architecture and security model can be demonstrated on request.
+The platform is live and in active use. Its source is in a private repository; an architecture walkthrough is available on request.

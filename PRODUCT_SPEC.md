@@ -16,7 +16,9 @@ authoritative source for exact spacing, styling, and interaction edge cases.
 ## 1. Product summary
 
 Build a static, responsive professional portfolio for Larry Otieno, a Computer
-Security and Forensics graduate and frontend/full-stack engineer. It presents
+Security and Forensics graduate with experience across frontend-focused
+full-stack development, cybersecurity and applied AI projects, and executive
+technical virtual assistant training supported by ICT experience. It presents
 his profile, skills, credentials, projects, technical writeups, and contact
 options. Its visual language is restrained and security-oriented: dark-first
 surfaces, a blue accent, monospace terminal details, subtle grid/scanline
@@ -29,7 +31,8 @@ or persist quiz answers.
 
 ### Product goals
 
-1. Make the owner’s experience, work, skills, and availability discoverable.
+1. Make the owner’s experience, work, skills, and availability discoverable
+   across development, cybersecurity/AI, and technical support/virtual assistance.
 2. Let a visitor inspect project case studies and practical security writing.
 3. Give visitors working ways to reach the owner, including a contact form that
    never claims delivery when no mail service is configured.
@@ -43,6 +46,8 @@ or persist quiz answers.
 
 - Hiring managers and teams evaluating frontend/full-stack engineering work.
 - Security and digital-forensics practitioners reviewing project experience.
+- AI teams reviewing applied phishing-detection project work.
+- Employers seeking executive technical virtual assistance or ICT support.
 - Potential collaborators, research contacts, and internship employers.
 - General visitors who want to contact the owner or read technical writing.
 
@@ -89,13 +94,13 @@ pathname.
 
 | Route (under base path) | Source | Required content and behavior |
 |---|---|---|
-| `/` | `src/pages/index.astro` | Hero, credentials, focus areas, featured project carousel, latest three writeups, hash calculator, contact CTA |
-| `/about` | `src/pages/about.astro` | Biography, education timeline, credentials, working principles, four-question quiz |
+| `/` | `src/pages/index.astro` | Hero, three career pathways, credentials, skills across three paths, featured project carousel, latest three writeups, hash calculator, contact CTA |
+| `/about` | `src/pages/about.astro` | Biography, career and education timeline, credentials, working principles, four-question quiz |
 | `/projects` | `src/pages/projects/index.astro` | All projects sorted by ascending `order`; category filter; each card opens its detail page |
 | `/projects/{id}` | `src/pages/projects/[...slug].astro` | One statically generated case study, project metadata/tags/artwork, Markdown body, previous/next navigation |
 | `/writeups` | `src/pages/writeups/index.astro` | Published writeups sorted newest first; tag filter; RSS link |
 | `/writeups/{id}` | `src/pages/writeups/[...slug].astro` | One published article, metadata/tags, optional generated contents list, Markdown body, two latest other articles |
-| `/contact` | `src/pages/contact.astro` | Contact channels, availability, validated form and mail-client/service submission |
+| `/contact` | `src/pages/contact.astro` | Contact channels, availability across three career paths, validated form and mail-client/service submission |
 | `/404` | `src/pages/404.astro` | Branded not-found message and links home/projects |
 | `/rss.xml` | `src/pages/rss.xml.ts` | RSS feed containing all non-draft writeups, newest first |
 | `/sitemap-index.xml` and sitemap entries | Sitemap integration | Generated from the canonical site configuration |
@@ -112,27 +117,33 @@ pages with breadcrumbs add `BreadcrumbList` JSON-LD.
 
 Render sections in this order:
 
-1. **Hero:** owner name; role in a terminal-prompt row; short bio; actions for
-   projects, contact, and downloading `public/Larry_Otieno_CV.pdf`; social links.
-   The role text is present in the markup. In the current implementation it is
-   not animated by a typewriter script.
-2. **Credentials strip:** issuer and title for each item in `certifications`.
-3. **Focus areas:** all skill groups from `site.ts`, each with title,
-   description, and its complete list of skills. Do not assign percentage scores.
-4. **Featured projects:** projects whose `featured` flag is true, sorted by
+1. **Hero:** owner name; balanced role in a terminal-prompt row; short bio
+   connecting development, cybersecurity/applied AI, and technical assistance;
+   actions for projects, contact, and downloading `public/Larry_Otieno_CV.pdf`;
+   social links. The role text is present in the markup and is not animated.
+2. **Career pathways:** three equally weighted cards for Full-Stack
+   Development, Cybersecurity & AI, and Technical Virtual Assistance. Each
+   gives an evidence-backed summary and links to relevant project, experience,
+   or credential details. Distinguish production contract work, academic/team
+   projects, ICT employment, and completed training.
+3. **Credentials strip:** issuer and title for each item in `certifications`.
+4. **Skills:** three groups aligned with the career pathways, populated with
+   evidence-backed skills from `site.ts`; do not assign percentage scores.
+5. **Featured projects:** projects whose `featured` flag is true, sorted by
    ascending `order`, in a horizontally scrolling carousel.
-5. **Recent writeups:** the latest three non-draft writeups, descending by
+6. **Recent writeups:** the latest three non-draft writeups, descending by
    publication date; show English (UK) abbreviated month/year and reading time.
-6. **Hash calculator:** text/file modes; SHA-256, SHA-1, SHA-384, SHA-512.
-7. **CTA:** contact and about links.
+7. **Hash calculator:** text/file modes; SHA-256, SHA-1, SHA-384, SHA-512.
+8. **CTA:** a neutral invitation to discuss roles or projects across all three
+   career pathways, with contact and about links.
 
 Home’s visible biography, CTA copy, headings, and explanatory text are in
 `src/pages/index.astro` and should be carried over verbatim for parity.
 
 ### 4.2 About
 
-Render, in order: introductory biography (three paragraphs), four-event
-education/work timeline, three credentials, four working-principle cards,
+Render, in order: introductory biography (three paragraphs), five-event
+career/education timeline, four credentials, four working-principle cards,
 contact/project links, then the four-question quiz. Timeline and credential data
 come from `src/config/site.ts`; the rest of the exact copy and quiz questions,
 choices, answers, and explanations are defined in `src/pages/about.astro` and
@@ -184,8 +195,9 @@ stored or sent.
 Show configured email, dialable phone, configured non-email social profiles,
 availability entries, and location/timezone. The form has required name, email,
 enquiry type, and message fields; organisation is optional. Enquiry choices
-are Internship opportunity, Project collaboration, Security consultation,
-Research partnership, and Something else.
+are Full-stack development opportunity, Cybersecurity or applied AI
+opportunity, Technical virtual assistant or ICT opportunity, Project
+collaboration, and Something else.
 
 Validation rules:
 
@@ -330,11 +342,18 @@ copy is currently authored in the page/component files, not all centralized
 there. The deployed data includes:
 
 - Name: Larry Otieno
-- Role: Frontend Engineer • Security & Forensics
+- Role: Full-Stack Developer • Cybersecurity & AI • Technical VA
 - University: Kabarak University
 - Location/timezone: Nairobi, Kenya; EAT (UTC+3)
 - Social links currently active: GitHub and email. Do not invent a LinkedIn URL.
 - Contact endpoint: empty by default; email fallback is enabled.
+- Career pathways: full-stack development; cybersecurity and applied AI;
+  technical virtual assistance and ICT support. Keep experience types explicit:
+  production contract work, academic/team projects, ICT internship, and
+  completed VA training.
+- Skill groups align to those three pathways. The virtual assistance content
+  describes completed training and ICT experience; do not imply unprovided
+  employment or service history.
 
 ### Design tokens and layout
 

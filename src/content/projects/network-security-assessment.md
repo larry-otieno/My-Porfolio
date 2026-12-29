@@ -8,6 +8,8 @@ status: complete
 category: ai-ml
 tags: ['Python', 'pandas', 'scikit-learn', 'XGBoost', 'Streamlit', 'Flask']
 hue: 22
+repo: https://github.com/AI-Mini-Project-for-2026/phishguard-ai
+demo: https://phishguard-ai-2026.streamlit.app
 ---
 
 ## The problem
@@ -32,4 +34,4 @@ I built the backend prediction pipeline and connected it to a user-friendly demo
 
 ## Status
 
-Completed as an AI mini-project. The demo is published at phishguard-ai.2026.streamlit.app and the source is available via the project repository.
+Completed as an AI mini-project. The demo and source repository are linked above.
