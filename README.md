@@ -39,7 +39,3 @@ the site to GitHub Pages.
 
 See [PRODUCT_SPEC.md](PRODUCT_SPEC.md) for the implementation and content
 specification.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
