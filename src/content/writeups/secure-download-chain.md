@@ -1,7 +1,7 @@
 ---
 title: "Building a secure download chain: why the last check matters"
 summary: "A login is not a licence to download. Following one exam paper from request to browser."
-published: 2025-09-30
+published: 2026-07-31
 tags: ['Security', 'Full-Stack', 'Forensics']
 readingTime: 6
 ---

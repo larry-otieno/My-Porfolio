@@ -324,7 +324,7 @@ Current writeups:
 | `order-of-volatility` | Order of volatility, and why disk can wait | 2025-03-18 | — | 6 | Forensics; Incident Response; Volatility |
 | `scanner-findings-that-were-not` | A third of my scanner's findings were wrong | 2025-01-27 | — | 7 | Security; Vulnerability Assessment; Reporting |
 | `password-policy-that-backfired` | The password policy that backfired | 2024-11-09 | — | 5 | Usability; Authentication; Threat Modelling |
-| `secure-download-chain` | Building a secure download chain: why the last check matters | 2025-09-30 | — | 6 | Security; Full-Stack; Forensics |
+| `secure-download-chain` | Building a secure download chain: why the last check matters | 2026-07-31 | — | 6 | Security; Full-Stack; Forensics |
 | `rbac-mfa-live-platform` | Shipping RBAC and MFA for a live platform | 2026-03-20 | — | 6 | Full-Stack; Security; Authentication |
 | `phishguard-ai-limits` | What my PhishGuard-AI model could, and couldn't, tell me | 2026-09-15 | — | 6 | AI; Security; Machine Learning |
 | `technical-va-secure-operations` | How technical virtual assistance supports secure operations | 2026-12-29 | — | 6 | Virtual Assistance; ICT Support; Security |
