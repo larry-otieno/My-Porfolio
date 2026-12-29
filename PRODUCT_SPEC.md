@@ -324,6 +324,10 @@ Current writeups:
 | `order-of-volatility` | Order of volatility, and why disk can wait | 2025-03-18 | — | 6 | Forensics; Incident Response; Volatility |
 | `scanner-findings-that-were-not` | A third of my scanner's findings were wrong | 2025-01-27 | — | 7 | Security; Vulnerability Assessment; Reporting |
 | `password-policy-that-backfired` | The password policy that backfired | 2024-11-09 | — | 5 | Usability; Authentication; Threat Modelling |
+| `secure-download-chain` | Building a secure download chain: why the last check matters | 2025-09-30 | — | 6 | Security; Full-Stack; Forensics |
+| `rbac-mfa-live-platform` | Shipping RBAC and MFA for a live platform | 2026-03-20 | — | 6 | Full-Stack; Security; Authentication |
+| `phishguard-ai-limits` | What my PhishGuard-AI model could, and couldn't, tell me | 2026-09-15 | — | 6 | AI; Security; Machine Learning |
+| `technical-va-secure-operations` | How technical virtual assistance supports secure operations | 2026-12-29 | — | 6 | Virtual Assistance; ICT Support; Security |
 
 Preserve the exact Markdown paragraphs, headings, links, lists, and table
 formatting from those source files. The IDs are their basenames and become route
@@ -516,7 +520,11 @@ For exact text/data/assets, copy these files verbatim:
   `src/content/projects/threatscope-ai.md`
 - Article content: `src/content/writeups/order-of-volatility.md`,
   `src/content/writeups/password-policy-that-backfired.md`,
-  `src/content/writeups/scanner-findings-that-were-not.md`
+  `src/content/writeups/scanner-findings-that-were-not.md`,
+  `src/content/writeups/secure-download-chain.md`,
+  `src/content/writeups/rbac-mfa-live-platform.md`,
+  `src/content/writeups/phishguard-ai-limits.md`,
+  `src/content/writeups/technical-va-secure-operations.md`
 - Shared output and interaction rules: `src/layouts/BaseLayout.astro`,
   `src/components/`, `src/styles/global.css`, `src/content.config.ts`
 - Public files: `public/favicon.svg`, `public/apple-touch-icon.png`,
