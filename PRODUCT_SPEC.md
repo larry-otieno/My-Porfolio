@@ -95,6 +95,9 @@ pathname.
 | Route (under base path) | Source | Required content and behavior |
 |---|---|---|
 | `/` | `src/pages/index.astro` | Hero, three career pathways, credentials, skills across three paths, featured project carousel, latest three writeups, hash calculator, contact CTA |
+| `/software-engineering` | `src/pages/software-engineering.astro` | Shared track page for software engineering, selected projects, relevant skills, experience, and related writeups |
+| `/cybersecurity` | `src/pages/cybersecurity.astro` | Shared track page for cybersecurity, selected projects, relevant skills, experience, and related writeups |
+| `/virtual-assistance` | `src/pages/virtual-assistance.astro` | Shared track page for virtual assistance, relevant skills, experience/training, and related writeups |
 | `/about` | `src/pages/about.astro` | Biography, career and education timeline, credentials, working principles, four-question quiz |
 | `/projects` | `src/pages/projects/index.astro` | All projects sorted by ascending `order`; category filter; each card opens its detail page |
 | `/projects/{id}` | `src/pages/projects/[...slug].astro` | One statically generated case study, project metadata/tags/artwork, Markdown body, previous/next navigation |
@@ -140,7 +143,26 @@ Render sections in this order:
 Home’s visible biography, CTA copy, headings, and explanatory text are in
 `src/pages/index.astro` and should be carried over verbatim for parity.
 
-### 4.2 About
+### 4.2 Career niche pages
+
+The three career-path cards link to `/software-engineering`, `/cybersecurity`,
+and `/virtual-assistance`. All three routes use one shared typed page template
+and render, in order: a niche hero and CTA; focus areas; relevant skills/tools;
+selected projects; relevant experience/training/credentials; related
+non-draft writeups selected by topic; and a contact CTA with links to the other
+two paths. Each route has its own title, description, canonical URL, Open Graph,
+and Twitter metadata.
+
+Project and writeup `tracks` use the values
+`software-engineering`, `cybersecurity`, and `virtual-assistance`. Project cards
+show the problem, track-specific role and work, stack, outcome, and available
+links. Do not assign a role where the repository does not establish one, or
+present a group project as individual work. Hide a selected-project section
+when no confirmed project is available for that path; keep missing VA sample
+work as a source TODO rather than displaying placeholder copy. Continue to
+exclude draft writeups from public lists and generated routes.
+
+### 4.3 About
 
 Render, in order: introductory biography (three paragraphs), five-event
 career/education timeline, four credentials, four working-principle cards,
@@ -155,7 +177,7 @@ the next step. Final score text changes at 100%, at least 60%, or below 60%.
 “Try again” clears the score, selections, and visual feedback. Nothing is
 stored or sent.
 
-### 4.3 Projects
+### 4.4 Projects
 
 - Current project count: five.
 - Sort the index and previous/next navigation by numeric `order`, ascending.
@@ -172,7 +194,7 @@ stored or sent.
   projects.
 - Status labels are “In progress”, “Complete”, and “Ongoing”.
 
-### 4.4 Writeups
+### 4.5 Writeups
 
 - Hide drafts from the index, home page, detail-route generation, command
   palette, and RSS feed.
@@ -190,7 +212,7 @@ stored or sent.
 - RSS item title, summary, date, and categories derive from the same content
   collection.
 
-### 4.5 Contact
+### 4.6 Contact
 
 Show configured email, dialable phone, configured non-email social profiles,
 availability entries, and location/timezone. The form has required name, email,
@@ -215,11 +237,13 @@ automatic. If configured, POST `FormData` with `Accept: application/json`;
 show sending/success states, reset on success, and on network/non-2xx failure
 log the failure and open the email fallback.
 
-### 4.6 Shared navigation and command palette
+### 4.7 Shared navigation and command palette
 
-- Sticky translucent header with “LO” mark, owner name/role, five navigation
-  links, command-palette trigger, theme toggle, and a mobile menu.
-- Desktop navigation appears at `48rem` and wider; mobile uses a menu button.
+- Sticky translucent header with “LO” mark, owner name/role, eight navigation
+  links (Home, the three career paths, About, Projects, Writeups, Contact),
+  command-palette trigger, theme toggle, and a mobile menu.
+- Desktop navigation appears at `84rem` and wider to fit the expanded link set;
+  narrower screens use a menu button.
   The mobile button updates `aria-expanded` and accessible label, closes after
   link selection, closes on Escape and returns focus to the button, and resets
   when the viewport crosses into desktop width.
@@ -291,6 +315,8 @@ Schemas are defined in `src/content.config.ts`. Project Markdown frontmatter:
 | `status` | `in-progress`, `complete`, `ongoing` | required |
 | `category` | `ai-ml`, `forensics`, `security`, `database` | required |
 | `tags` | string array | `[]` |
+| `tracks` | array of `software-engineering`, `cybersecurity`, `virtual-assistance` | required; selects relevant niche pages |
+| `presentations` | array of track-specific role, built, and outcome text | `[]`; only confirmed project details render |
 | `hue` | number from 0 through 360 | `214`; base hue for cover |
 | `repo`, `demo` | URL strings | optional |
 
@@ -303,31 +329,32 @@ Writeup Markdown frontmatter:
 | `published` | date-coercible | required |
 | `updated` | date-coercible | optional |
 | `tags` | string array | `[]` |
+| `tracks` | array of `software-engineering`, `cybersecurity`, `virtual-assistance` | required; selects related niche pages |
 | `readingTime` | number | `5` minutes |
 | `draft` | boolean | `false`; true suppresses public listing/routes/feed |
 
 Current projects (source files contain the canonical exact summaries and full
 Markdown case-study copy):
 
-| ID / file | Title | Order | Featured | Year | Status | Category | Hue |
-|---|---|---:|:---:|---|---|---|---:|
-| `threatscope-ai` | ThreatScope AI | 1 | Yes | 2025 | complete | ai-ml | 214 |
-| `secure-farm-database` | Secure Farm Database | 2 | Yes | 2024 | complete | database | 152 |
-| `malware-analysis-lab` | Secure Examination Management System (SEMS) | 3 | Yes | 2026 | complete | security | 268 |
-| `network-security-assessment` | PhishGuard-AI | 4 | No | 2026 | complete | ai-ml | 22 |
-| `digital-evidence-analysis` | Oasis of Peace | 5 | Yes | 2026 | complete | security | 190 |
+| ID / file | Title | Order | Featured | Year | Status | Category | Tracks | Hue |
+|---|---|---:|:---:|---|---|---|---|---:|
+| `threatscope-ai` | ThreatScope AI | 1 | Yes | 2025 | in-progress | ai-ml | cybersecurity | 214 |
+| `secure-farm-database` | Secure Farm Database | 2 | Yes | 2024 | complete | database | cybersecurity | 152 |
+| `malware-analysis-lab` | Secure Examination Management System (SEMS) | 3 | Yes | 2026 | complete | security | software-engineering; cybersecurity | 268 |
+| `network-security-assessment` | PhishGuard-AI | 4 | No | 2026 | complete | ai-ml | cybersecurity | 22 |
+| `digital-evidence-analysis` | Oasis of Peace | 5 | Yes | 2026 | complete | security | software-engineering | 190 |
 
 Current writeups:
 
-| ID / file | Title | Published | Updated | Read time | Tags |
-|---|---|---|---|---:|---|
-| `order-of-volatility` | Order of volatility, and why disk can wait | 2025-03-18 | — | 6 | Forensics; Incident Response; Volatility |
-| `scanner-findings-that-were-not` | A third of my scanner's findings were wrong | 2025-01-27 | — | 7 | Security; Vulnerability Assessment; Reporting |
-| `password-policy-that-backfired` | The password policy that backfired | 2024-11-09 | — | 5 | Usability; Authentication; Threat Modelling |
-| `secure-download-chain` | Building a secure download chain: why the last check matters | 2026-07-31 | — | 6 | Security; Full-Stack; Forensics |
-| `rbac-mfa-live-platform` | Shipping RBAC and MFA for a live platform | 2026-03-20 | — | 6 | Full-Stack; Security; Authentication |
-| `phishguard-ai-limits` | What my PhishGuard-AI model could, and couldn't, tell me | 2026-09-15 | — | 6 | AI; Security; Machine Learning |
-| `technical-va-secure-operations` | How technical virtual assistance supports secure operations | 2026-12-29 | — | 6 | Virtual Assistance; ICT Support; Security |
+| ID / file | Title | Published | Updated | Read time | Tracks | Tags |
+|---|---|---|---|---:|---|---|
+| `order-of-volatility` | Order of volatility, and why disk can wait | 2025-03-18 | — | 6 | cybersecurity | Forensics; Incident Response; Volatility |
+| `scanner-findings-that-were-not` | A third of my scanner's findings were wrong | 2025-01-27 | — | 7 | cybersecurity | Security; Vulnerability Assessment; Reporting |
+| `password-policy-that-backfired` | The password policy that backfired | 2024-11-09 | — | 5 | cybersecurity | Usability; Authentication; Threat Modelling |
+| `secure-download-chain` | Building a secure download chain: why the last check matters | 2026-07-31 | — | 6 | software-engineering; cybersecurity | Security; Full-Stack; Forensics |
+| `rbac-mfa-live-platform` | Shipping RBAC and MFA for a live platform | 2026-03-20 | — | 6 | software-engineering; cybersecurity | Full-Stack; Security; Authentication |
+| `phishguard-ai-limits` | What my PhishGuard-AI model could, and couldn't, tell me | 2026-09-15 | — | 6 | cybersecurity | AI; Security; Machine Learning |
+| `technical-va-secure-operations` | How technical virtual assistance supports secure operations | 2026-12-29 | — | 6 | virtual-assistance | Virtual Assistance; ICT Support; Security |
 
 Preserve the exact Markdown paragraphs, headings, links, lists, and table
 formatting from those source files. The IDs are their basenames and become route
@@ -355,6 +382,9 @@ there. The deployed data includes:
   technical virtual assistance and ICT support. Keep experience types explicit:
   production contract work, academic/team projects, ICT internship, and
   completed VA training.
+- Niche content is defined in `src/config/niches.ts`; `src/components/NichePage.astro`
+  is shared by the three route files. Do not imply virtual-assistance sample
+  projects exist until the owner supplies or confirms them.
 - Skill groups align to those three pathways. The virtual assistance content
   describes completed training and ICT experience; do not imply unprovided
   employment or service history.
@@ -383,7 +413,7 @@ styles in every `.astro` component/page. Reproduce the following:
   `clamp(1rem, 4vw, 2rem)`. Standard section block spacing is
   `clamp(3.5rem, 9vw, 7rem)`.
 - Responsive breakpoints used by components: 40rem (footer/project related
-  layout), 48rem (desktop navigation), 60rem (two-column contact form).
+  layout), 84rem (desktop navigation), 60rem (two-column contact form).
 - Home hero has 56px grid background and repeating subtle scanlines. Cards use
   restrained border, lift, and shadow hover feedback. Respect
   `prefers-reduced-motion`; keyboard focus uses a visible two-pixel accent ring.
@@ -509,6 +539,8 @@ These are details of the current code, not a request to change them:
 For exact text/data/assets, copy these files verbatim:
 
 - Profile and shared strings: `src/config/site.ts`
+- Niche content and shared template: `src/config/niches.ts`,
+  `src/components/NichePage.astro`, and the three niche route files in `src/pages/`
 - All page-specific copy and layouts: `src/pages/index.astro`,
   `src/pages/about.astro`, `src/pages/contact.astro`,
   `src/pages/projects/index.astro`, `src/pages/writeups/index.astro`,

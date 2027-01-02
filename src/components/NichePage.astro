@@ -1,0 +1,444 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { contact, socials } from '../config/site';
+import { nicheTracks, nicheTrackIds, type NicheTrack } from '../config/niches';
+
+interface Props {
+  track: NicheTrack;
+}
+
+const { track } = Astro.props;
+const niche = nicheTracks[track];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const projects = (await getCollection('projects'))
+  .filter((project) => project.data.tracks.includes(track))
+  .flatMap((project) => {
+    const presentation = project.data.presentations.find((item) => item.track === track);
+    return presentation ? [{ project, presentation }] : [];
+  })
+  .sort((a, b) => a.project.data.order - b.project.data.order);
+const relatedWriteups = (await getCollection('writeups'))
+  .filter((entry) => !entry.data.draft && entry.data.tracks.includes(track))
+  .sort((a, b) => b.data.published.getTime() - a.data.published.getTime())
+  .slice(0, 3);
+const otherTracks = nicheTrackIds.filter((item) => item !== track);
+const dateFormat = new Intl.DateTimeFormat('en-GB', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+});
+---
+
+<BaseLayout title={niche.title} description={niche.description}>
+  <section class="hero scanlines">
+    <div class="grid-backdrop" aria-hidden="true"></div>
+    <div class="shell hero-inner">
+      <p class="eyebrow">Career path</p>
+      <h1 class="hero-title">{niche.title}</h1>
+      <p class="hero-lede">{niche.description}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={`${base}/contact`}>{niche.ctaLabel}</a>
+        <a class="btn btn-secondary" href={`mailto:${contact.email}`}>Email me</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="focus-title">
+    <div class="shell">
+      <header class="section-head">
+        <p class="eyebrow">Focus areas</p>
+        <h2 class="section-title" id="focus-title">What I do</h2>
+      </header>
+      <ul class="focus-grid">
+        {niche.focusAreas.map((area) => <li class="card focus-card">{area}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="skills-title">
+    <div class="shell">
+      <header class="section-head">
+        <p class="eyebrow">Relevant capabilities</p>
+        <h2 class="section-title" id="skills-title">Skills and tools</h2>
+      </header>
+      <div class="skill-grid">
+        {niche.skillGroups.map((group) => (
+          <article class="card skill-card">
+            <h3 class="skill-title">{group.title}</h3>
+            <p class="skill-desc">{group.description}</p>
+            <ul class="skill-items">
+              {group.items.map((item) => <li class="tag">{item}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {
+    projects.length > 0 && (
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="shell">
+          <header class="section-head">
+            <p class="eyebrow">Selected work</p>
+            <h2 class="section-title" id="projects-title">Selected projects</h2>
+          </header>
+          <div class="project-grid">
+            {projects.map(({ project, presentation }) => (
+              <article class="card project-card">
+                <h3 class="project-title">
+                  <a class="link" href={`${base}/projects/${project.id}`}>{project.data.title}</a>
+                </h3>
+                <dl class="project-details">
+                  <div>
+                    <dt>Problem</dt>
+                    <dd>{project.data.summary}</dd>
+                  </div>
+                  <div>
+                    <dt>My role</dt>
+                    <dd>{presentation.role}</dd>
+                  </div>
+                  <div>
+                    <dt>What I built</dt>
+                    <dd>{presentation.built}</dd>
+                  </div>
+                  <div>
+                    <dt>Stack</dt>
+                    <dd>
+                      <ul class="project-tags" aria-label="Technology stack">
+                        {project.data.tags.map((tag) => <li class="tag">{tag}</li>)}
+                      </ul>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Outcome</dt>
+                    <dd>{presentation.outcome}</dd>
+                  </div>
+                </dl>
+                <div class="project-links">
+                  <a class="link" href={`${base}/projects/${project.id}`}>Project details</a>
+                  {project.data.repo && (
+                    <a class="link" href={project.data.repo} rel="noopener noreferrer" target="_blank">
+                      Source repository
+                    </a>
+                  )}
+                  {project.data.demo && (
+                    <a class="link" href={project.data.demo} rel="noopener noreferrer" target="_blank">
+                      Live demo
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section section-alt" aria-labelledby="experience-title">
+    <div class="shell">
+      <header class="section-head">
+        <p class="eyebrow">Relevant background</p>
+        <h2 class="section-title" id="experience-title">Experience, training and certifications</h2>
+      </header>
+      <ol class="experience-list">
+        {niche.experience.map((item) => (
+          <li class="card experience-card">
+            <p class="experience-period">{item.period}</p>
+            <h3 class="experience-title">{item.title}</h3>
+            <p class="experience-detail">{item.detail}</p>
+          </li>
+        ))}
+      </ol>
+      {
+        niche.credentials.length > 0 && (
+          <ul class="credential-list">
+            {niche.credentials.map((credential) => (
+              <li class="card credential-card">
+                <p class="credential-issuer">{credential.issuer}</p>
+                <h3 class="credential-title">{credential.title}</h3>
+                <p class="credential-note">{credential.note}</p>
+                {'href' in credential && (
+                  <a class="link" href={credential.href} rel="noopener noreferrer" target="_blank">
+                    Verify certificate
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    relatedWriteups.length > 0 && (
+      <section class="section" aria-labelledby="writeups-title">
+        <div class="shell">
+          <header class="section-head">
+            <p class="eyebrow">Writing</p>
+            <h2 class="section-title" id="writeups-title">Related writeups</h2>
+          </header>
+          <ul class="writeup-grid">
+            {relatedWriteups.map((entry) => (
+              <li>
+                <a class="card writeup-card" href={`${base}/writeups/${entry.id}`}>
+                  <time datetime={entry.data.published.toISOString()}>
+                    {dateFormat.format(entry.data.published)}
+                  </time>
+                  <h3>{entry.data.title}</h3>
+                  <p>{entry.data.summary}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section section-alt">
+    <div class="shell-narrow cta">
+      <p class="eyebrow">Get in touch</p>
+      <h2 class="cta-title">Let’s talk about working together</h2>
+      <p class="lede cta-lede">
+        Contact me about this path or explore the other areas where I can contribute.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={`${base}/contact`}>Contact me</a>
+        <a class="btn btn-secondary" href={`mailto:${contact.email}`}>{contact.email}</a>
+      </div>
+      <nav class="related-tracks" aria-label="Other career paths">
+        {otherTracks.map((item) => (
+          <a class="link" href={`${base}/${item}`}>{nicheTracks[item].title}</a>
+        ))}
+      </nav>
+      <ul class="social-links" aria-label="Contact links">
+        {socials.map((social) => (
+          <li>
+            <a class="link" href={social.href}>{social.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: clamp(4rem, 12vw, 8.5rem) clamp(3rem, 8vw, 6rem);
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .hero-title {
+    font-size: var(--text-5xl);
+    font-weight: 680;
+    letter-spacing: -0.035em;
+  }
+
+  .hero-lede {
+    max-width: 54ch;
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .section-alt {
+    background: var(--surface-inset);
+    border-block: 1px solid var(--border-subtle);
+  }
+
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+  }
+
+  .section-title,
+  .cta-title {
+    font-size: var(--text-3xl);
+  }
+
+  .focus-grid,
+  .skill-grid,
+  .project-grid,
+  .credential-list,
+  .writeup-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .focus-card,
+  .skill-card,
+  .project-card,
+  .credential-card {
+    padding: 1.5rem;
+  }
+
+  .focus-card {
+    color: var(--text-secondary);
+  }
+
+  .skill-title,
+  .project-title,
+  .credential-title {
+    font-size: var(--text-base);
+  }
+
+  .skill-desc,
+  .credential-note {
+    margin-top: 0.5rem;
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+  }
+
+  .skill-items,
+  .project-tags,
+  .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+  }
+
+  .project-details {
+    display: grid;
+    gap: 0.85rem;
+    margin: 1.25rem 0 0;
+  }
+
+  .project-details dt {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+  }
+
+  .project-details dd {
+    margin: 0.2rem 0 0;
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    margin-top: 1.25rem;
+    font-size: var(--text-sm);
+  }
+
+  .experience-list {
+    display: grid;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .experience-card {
+    padding: 1.5rem;
+  }
+
+  .experience-period,
+  .credential-issuer,
+  .writeup-card time {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+  }
+
+  .experience-title {
+    margin-top: 0.35rem;
+    font-size: var(--text-base);
+  }
+
+  .experience-detail {
+    margin-top: 0.5rem;
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+  }
+
+  .credential-list {
+    margin-top: 1rem;
+  }
+
+  .credential-issuer {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .credential-card .link {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: var(--text-sm);
+  }
+
+  .writeup-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 1.5rem;
+  }
+
+  .writeup-card h3 {
+    font-size: var(--text-base);
+  }
+
+  .writeup-card p {
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+  }
+
+  .cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .cta-lede {
+    text-align: center;
+  }
+
+  .related-tracks,
+  .social-links {
+    justify-content: center;
+  }
+
+  .related-tracks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .social-links {
+    margin-top: 0;
+  }
+</style>

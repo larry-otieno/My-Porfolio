@@ -7,6 +7,12 @@ year: '2026'
 status: complete
 category: ai-ml
 tags: ['Python', 'pandas', 'scikit-learn', 'XGBoost', 'Streamlit', 'Flask']
+tracks: ['cybersecurity']
+presentations:
+  - track: cybersecurity
+    role: Group project lead, contributing to the Python backend and prediction pipeline.
+    built: URL normalization, heuristic feature extraction, model inference, and a Streamlit demo.
+    outcome: Completed as an AI mini-project; source and demo are linked.
 hue: 22
 repo: https://github.com/AI-Mini-Project-for-2026/phishguard-ai
 demo: https://phishguard-ai-2026.streamlit.app

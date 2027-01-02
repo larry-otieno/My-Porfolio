@@ -3,6 +3,7 @@ title: "How technical virtual assistance supports secure operations"
 summary: "Inboxes, devices and access lists are where small teams quietly become vulnerable."
 published: 2026-12-29
 tags: ['Virtual Assistance', 'ICT Support', 'Security']
+tracks: ['virtual-assistance']
 readingTime: 6
 ---
 

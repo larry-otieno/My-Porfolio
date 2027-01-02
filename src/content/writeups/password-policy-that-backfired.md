@@ -3,6 +3,7 @@ title: The password policy that backfired
 summary: A strict policy on the Secure Farm Database made the system measurably less secure. What went wrong, and the controls I replaced it with.
 published: 2024-11-09
 tags: ['Usability', 'Authentication', 'Threat Modelling']
+tracks: ['cybersecurity']
 readingTime: 5
 ---
 

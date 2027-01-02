@@ -3,6 +3,7 @@ title: "What my PhishGuard-AI model could, and couldn't, tell me"
 summary: "A URL classifier returns a score, not the truth. What sits between the two."
 published: 2026-09-15
 tags: ['AI', 'Security', 'Machine Learning']
+tracks: ['cybersecurity']
 readingTime: 6
 ---
 

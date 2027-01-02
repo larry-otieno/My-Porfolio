@@ -7,6 +7,12 @@ year: '2024'
 status: complete
 category: database
 tags: ['Python', 'SQLite', 'Access Control', 'Encryption', 'Audit Logging']
+tracks: ['cybersecurity']
+presentations:
+  - track: cybersecurity
+    role: Developed the local application.
+    built: A Python and SQLite record system with access controls, encryption at rest, audit logging, and parameterized queries.
+    outcome: Completed and piloted in a realistic shared-device environment.
 hue: 152
 ---
 

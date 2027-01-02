@@ -65,6 +65,9 @@ export const socials: SocialLink[] = [
 
 export const nav = [
   { label: 'Home', href: '/' },
+  { label: 'Software Engineering', href: '/software-engineering' },
+  { label: 'Cybersecurity', href: '/cybersecurity' },
+  { label: 'Virtual Assistance', href: '/virtual-assistance' },
   { label: 'About', href: '/about' },
   { label: 'Projects', href: '/projects' },
   { label: 'Writeups', href: '/writeups' },
@@ -78,8 +81,8 @@ export const careerTracks = [
       'Frontend-focused product engineering across Next.js, React and TypeScript, with hands-on API and database work.',
     evidence:
       'Built a live 52-route school and children’s home platform as a full-stack developer on contract.',
-    href: '/projects/digital-evidence-analysis',
-    linkLabel: 'Explore the production platform',
+    href: '/software-engineering',
+    linkLabel: 'Explore software engineering',
   },
   {
     title: 'Cybersecurity & AI',
@@ -87,8 +90,8 @@ export const careerTracks = [
       'Security engineering and forensics applied to real system workflows, alongside a team-built AI phishing detection project.',
     evidence:
       'SEMS reached 469/469 passing tests; PhishGuard-AI combines URL heuristics with model inference.',
-    href: '/projects',
-    linkLabel: 'Explore security and AI projects',
+    href: '/cybersecurity',
+    linkLabel: 'Explore cybersecurity',
   },
   {
     title: 'Technical Virtual Assistance',
@@ -96,8 +99,8 @@ export const careerTracks = [
       'Executive technical virtual assistant training complemented by hands-on ICT helpdesk and systems support experience.',
     evidence:
       'Completed the Launch & Land VA Bootcamp and supported staff at the National Gender and Equality Commission.',
-    href: '/about#experience',
-    linkLabel: 'View experience and training',
+    href: '/virtual-assistance',
+    linkLabel: 'Explore virtual assistance',
   },
 ] as const;
 

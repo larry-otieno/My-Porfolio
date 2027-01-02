@@ -3,6 +3,7 @@ title: A third of my scanner's findings were wrong
 summary: Verifying every automated finding by hand on a lab network assessment, what the false positives had in common, and why unverified output damages a report more than a missed finding.
 published: 2025-01-27
 tags: ['Security', 'Vulnerability Assessment', 'Reporting']
+tracks: ['cybersecurity']
 readingTime: 7
 ---
 
