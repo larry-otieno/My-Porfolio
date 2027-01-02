@@ -1,6 +1,5 @@
 ---
-// Cycles light -> dark -> system. The chosen value is persisted; "system"
-// removes the override so the OS preference wins again.
+// Cycles through the available themes. System uses the OS preference until another choice is made.
 ---
 
 <button
@@ -20,6 +19,12 @@
   </svg>
   <svg class="icon icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <path d="M20.5 14.2A8.5 8.5 0 019.8 3.5a8.5 8.5 0 1010.7 10.7z" stroke-linejoin="round"></path>
+  </svg>
+  <svg class="icon icon-ops" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <rect x="3" y="3" width="8" height="8" rx="1.5"></rect>
+    <rect x="13" y="3" width="8" height="5" rx="1.5"></rect>
+    <rect x="13" y="10" width="8" height="11" rx="1.5"></rect>
+    <rect x="3" y="13" width="8" height="8" rx="1.5"></rect>
   </svg>
   <span id="theme-toggle-state" class="sr-only" aria-live="polite"></span>
 </button>
@@ -56,9 +61,11 @@
   }
 
   /* Which glyph shows depends on the persisted choice, set on <html> */
-  :global(html:not([data-theme])) .icon-system,
+  :global(html:not([data-theme])) .icon-ops,
+  :global(html[data-theme='system']) .icon-system,
   :global(html[data-theme='light']) .icon-light,
-  :global(html[data-theme='dark']) .icon-dark {
+  :global(html[data-theme='dark']) .icon-dark,
+  :global(html[data-theme='ops']) .icon-ops {
     display: block;
   }
 
@@ -76,19 +83,45 @@
 </style>
 
 <script>
-  type Theme = 'light' | 'dark' | 'system';
+  type Theme = 'light' | 'dark' | 'ops' | 'system';
 
-  const order: Theme[] = ['system', 'light', 'dark'];
+  const order: Theme[] = ['system', 'light', 'dark', 'ops'];
+  const themeNames: Record<Theme, string> = {
+    system: 'System',
+    light: 'Light',
+    dark: 'Dark',
+    ops: 'Bento Ops & Dossier',
+  };
+
+  function updateThemeColor(theme: Theme) {
+    const isLight = theme === 'light' ||
+      (theme === 'system' && window.matchMedia('(prefers-color-scheme: light)').matches);
+    const isDark = theme === 'dark' ||
+      (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const color = isLight ? '#fbfbfd' : isDark ? '#08090c' : '#0b1118';
+    document.getElementById('theme-color')?.setAttribute('content', color);
+  }
 
   function current(): Theme {
     const attr = document.documentElement.getAttribute('data-theme');
-    return attr === 'light' || attr === 'dark' ? attr : 'system';
+    return attr === 'light' || attr === 'dark' || attr === 'ops' || attr === 'system'
+      ? attr
+      : 'ops';
+  }
+
+  function updateControl(theme: Theme) {
+    updateThemeColor(theme);
+    const toggle = document.getElementById('theme-toggle');
+    if (toggle) {
+      toggle.setAttribute('aria-label', `Change colour theme (current: ${themeNames[theme]})`);
+      toggle.setAttribute('title', `Theme: ${themeNames[theme]}. Click to change.`);
+    }
   }
 
   function apply(theme: Theme) {
     if (theme === 'system') {
-      document.documentElement.removeAttribute('data-theme');
-      localStorage.removeItem('theme');
+      document.documentElement.setAttribute('data-theme', 'system');
+      localStorage.setItem('theme', 'system');
     } else {
       document.documentElement.setAttribute('data-theme', theme);
       localStorage.setItem('theme', theme);
@@ -96,14 +129,19 @@
 
     const announce = document.getElementById('theme-toggle-state');
     if (announce) {
-      announce.textContent =
-        theme === 'system' ? 'Theme: follows system setting' : `Theme: ${theme}`;
+      announce.textContent = `Theme: ${themeNames[theme]}`;
     }
+    updateControl(theme);
   }
 
   const toggle = document.getElementById('theme-toggle');
+  updateControl(current());
   toggle?.addEventListener('click', () => {
     const next = order[(order.indexOf(current()) + 1) % order.length]!;
     apply(next);
+  });
+
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+    if (current() === 'system') updateThemeColor('system');
   });
 </script>

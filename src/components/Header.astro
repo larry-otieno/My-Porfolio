@@ -11,6 +11,14 @@ const links = nav.map((item) => ({
   url: `${base}${item.href}`.replace(/\/$/, '') || '/',
   isCurrent: item.href === '/' ? here === '/' : here.startsWith(item.href),
 }));
+const pathLinks = links.filter((link) =>
+  ['/software-engineering', '/cybersecurity', '/virtual-assistance'].includes(link.href)
+);
+const projectLink = links.find((link) => link.href === '/projects');
+const exploreLinks = links.filter((link) => ['/about', '/writeups'].includes(link.href));
+const moreLinks = exploreLinks;
+const contactLink = links.find((link) => link.href === '/contact');
+const moreIsCurrent = moreLinks.some((link) => link.isCurrent);
 ---
 
 <header class="header">
@@ -24,17 +32,52 @@ const links = nav.map((item) => ({
     </a>
 
     <nav class="desktop-nav" aria-label="Main">
-      {
-        links.map((link) => (
-          <a
-            href={link.url}
-            class:list={['nav-link', { 'is-current': link.isCurrent }]}
-            aria-current={link.isCurrent ? 'page' : undefined}
-          >
-            {link.label}
-          </a>
-        ))
-      }
+      {pathLinks.map((link) => (
+        <a
+          href={link.url}
+          class:list={['nav-link', { 'is-current': link.isCurrent }]}
+          aria-current={link.isCurrent ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+      {projectLink && (
+        <a
+          href={projectLink.url}
+          class:list={['nav-link', { 'is-current': projectLink.isCurrent }]}
+          aria-current={projectLink.isCurrent ? 'page' : undefined}
+        >
+          {projectLink.label}
+        </a>
+      )}
+      <details class="nav-more" data-nav-more>
+        <summary class:list={['nav-link', 'nav-more-trigger', { 'is-current': moreIsCurrent }]}>
+          More
+          <svg class="more-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </summary>
+        <div class="nav-more-menu">
+          {moreLinks.map((link) => (
+            <a
+              href={link.url}
+              class:list={['nav-more-link', { 'is-current': link.isCurrent }]}
+              aria-current={link.isCurrent ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </details>
+      {contactLink && (
+        <a
+          href={contactLink.url}
+          class:list={['btn', 'btn-primary', 'nav-contact', { 'is-current': contactLink.isCurrent }]}
+          aria-current={contactLink.isCurrent ? 'page' : undefined}
+        >
+          {contactLink.label}
+        </a>
+      )}
     </nav>
 
     <div class="header-actions">
@@ -63,8 +106,9 @@ const links = nav.map((item) => ({
   -->
   <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
     <div class="shell mobile-nav-inner">
+      <p class="mobile-nav-heading">Career paths</p>
       {
-        links.map((link) => (
+        pathLinks.map((link) => (
           <a
             href={link.url}
             class:list={['mobile-nav-link', { 'is-current': link.isCurrent }]}
@@ -74,6 +118,27 @@ const links = nav.map((item) => ({
           </a>
         ))
       }
+      <p class="mobile-nav-heading">Explore</p>
+      {
+        [projectLink, ...exploreLinks].filter((link) => link !== undefined).map((link) => (
+          <a
+            href={link.url}
+            class:list={['mobile-nav-link', { 'is-current': link.isCurrent }]}
+            aria-current={link.isCurrent ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      {contactLink && (
+        <a
+          href={contactLink.url}
+          class:list={['btn', 'btn-primary', 'mobile-nav-contact', { 'is-current': contactLink.isCurrent }]}
+          aria-current={contactLink.isCurrent ? 'page' : undefined}
+        >
+          Contact
+        </a>
+      )}
     </div>
   </nav>
 </header>
@@ -145,6 +210,7 @@ const links = nav.map((item) => ({
   /* Desktop nav ---------------------------------------------------------- */
   .desktop-nav {
     display: none;
+    align-items: center;
     gap: 0.25rem;
   }
 
@@ -178,6 +244,68 @@ const links = nav.map((item) => ({
     height: 1.5px;
     border-radius: 2px;
     background: var(--accent);
+  }
+
+  .nav-more {
+    position: relative;
+  }
+
+  .nav-more-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .nav-more-trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .more-chevron {
+    width: 0.8rem;
+    height: 0.8rem;
+    transition: transform 0.2s var(--ease-out-quart);
+  }
+
+  .nav-more[open] .more-chevron {
+    transform: rotate(180deg);
+  }
+
+  .nav-more-menu {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    right: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    min-width: 10rem;
+    padding: 0.4rem;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-card);
+  }
+
+  .nav-more-link {
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+  }
+
+  .nav-more-link:hover,
+  .nav-more-link.is-current {
+    background: var(--accent-muted);
+    color: var(--accent);
+  }
+
+  .nav-contact {
+    padding: 0.55rem 0.9rem;
+  }
+
+  .nav-contact.is-current {
+    box-shadow: 0 0 0 2px var(--accent-muted);
   }
 
   .header-actions {
@@ -242,8 +370,18 @@ const links = nav.map((item) => ({
   .mobile-nav-inner {
     display: flex;
     flex-direction: column;
-    gap: 0.125rem;
-    padding-block: 0.75rem 1rem;
+    gap: 0.25rem;
+    padding-block: 0.9rem 1rem;
+  }
+
+  .mobile-nav-heading {
+    margin-top: 0.35rem;
+    padding-inline: 0.875rem;
+    color: var(--text-tertiary);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .mobile-nav-link {
@@ -267,7 +405,12 @@ const links = nav.map((item) => ({
     background: var(--accent-muted);
   }
 
-  @media (min-width: 84rem) {
+  .mobile-nav-contact {
+    align-self: flex-start;
+    margin: 0.5rem 0.875rem 0;
+  }
+
+  @media (min-width: 68rem) {
     .desktop-nav {
       display: flex;
     }
@@ -318,8 +461,31 @@ const links = nav.map((item) => ({
     });
 
     // Growing past the breakpoint hides the panel via CSS; reset the state too
-    window.matchMedia('(min-width: 48rem)').addEventListener('change', (event) => {
+    window.matchMedia('(min-width: 68rem)').addEventListener('change', (event) => {
       if (event.matches) setOpen(false);
+    });
+  }
+
+  const moreMenu = document.querySelector<HTMLDetailsElement>('[data-nav-more]');
+
+  if (moreMenu) {
+    moreMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        moreMenu.open = false;
+      });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && moreMenu.open) {
+        moreMenu.open = false;
+        moreMenu.querySelector('summary')?.focus();
+      }
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      if (event.target instanceof Node && !moreMenu.contains(event.target)) {
+        moreMenu.open = false;
+      }
     });
   }
 </script>
