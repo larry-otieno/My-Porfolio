@@ -3,6 +3,7 @@ title: Order of volatility, and why disk can wait
 summary: The sequence you collect evidence in decides what evidence you still have. A practical walk through the order of volatility and the mistakes that cost me data in the lab.
 published: 2025-03-18
 tags: ['Forensics', 'Incident Response', 'Volatility']
+tracks: ['cybersecurity']
 readingTime: 6
 ---
 

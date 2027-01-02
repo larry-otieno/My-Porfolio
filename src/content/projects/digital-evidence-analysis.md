@@ -7,6 +7,12 @@ year: '2026'
 status: complete
 category: security
 tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'RBAC', 'Paystack', 'CI/CD']
+tracks: ['software-engineering']
+presentations:
+  - track: software-engineering
+    role: Full-stack Developer (Contract) in a two-person team; owned the frontend end-to-end and contributed roughly half of the backend.
+    built: A public website, parent portal, and role-specific staff dashboard, with frontend, backend, and delivery-pipeline contributions.
+    outcome: The platform is live and in active use; its source is private and an architecture walkthrough is available on request.
 hue: 190
 ---
 

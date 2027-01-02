@@ -4,9 +4,12 @@ summary: Threat prediction platform that scores open-source signals and surfaces
 order: 1
 featured: true
 year: '2025'
-status: complete
+# TODO: Confirm status; this metadata previously said complete while the body said active development.
+status: in-progress
 category: ai-ml
 tags: ['Python', 'Machine Learning', 'Threat Intelligence', 'NLP']
+tracks: ['cybersecurity']
+presentations: []
 hue: 214
 ---
 

@@ -3,6 +3,7 @@ title: "Shipping RBAC and MFA for a live platform"
 summary: "Six roles, 31 guarded resources, and why hiding a button is not access control."
 published: 2026-03-20
 tags: ['Full-Stack', 'Security', 'Authentication']
+tracks: ['software-engineering', 'cybersecurity']
 readingTime: 6
 ---
 
