@@ -38,8 +38,8 @@ or persist quiz answers.
    never claims delivery when no mail service is configured.
 4. Demonstrate useful browser-side security/forensics concepts through a local
    hash calculator and a short security quiz.
-5. Render a coherent, accessible experience in both light and dark themes and
-   across mobile, tablet, and desktop layouts.
+5. Render a coherent, accessible experience across the available color themes
+   and mobile, tablet, and desktop layouts.
 6. Publish reliably to GitHub Pages and block material quality regressions.
 
 ### Primary audiences
@@ -239,11 +239,11 @@ log the failure and open the email fallback.
 
 ### 4.7 Shared navigation and command palette
 
-- Sticky translucent header with “LO” mark, owner name/role, eight navigation
-  links (Home, the three career paths, About, Projects, Writeups, Contact),
-  command-palette trigger, theme toggle, and a mobile menu.
-- Desktop navigation appears at `84rem` and wider to fit the expanded link set;
-  narrower screens use a menu button.
+- Sticky translucent header with “LO” mark, owner name/role, direct links to the
+  three career paths and Projects, a Contact call to action, a More disclosure
+  for About and Writeups, command-palette trigger, theme toggle, and mobile menu.
+- The brand links Home. Desktop navigation appears at `68rem` and wider;
+  narrower screens use a grouped mobile menu.
   The mobile button updates `aria-expanded` and accessible label, closes after
   link selection, closes on Escape and returns focus to the button, and resets
   when the viewport crosses into desktop width.
@@ -266,12 +266,14 @@ log the failure and open the email fallback.
 
 ### Theme control
 
-Theme states cycle in this order: system → light → dark → system. Explicit
-light/dark selection is stored in `localStorage` key `theme`; system removes
-the key and `data-theme` attribute. A small inline script in the shared head
-sets an explicit theme before first paint to prevent a flash. When there is no
-explicit theme, CSS follows `prefers-color-scheme`. The toggle announces the
-result with a polite live region.
+Bento Ops & Dossier is the first-visit default. Theme states cycle in this
+order: system → light → dark → Bento Ops & Dossier → system. Explicit
+`light`, `dark`, `ops`, and `system` choices are stored in `localStorage` key
+`theme`; system mode follows `prefers-color-scheme`. A small inline script in
+the shared head applies the saved choice—or the Ops default—before first paint
+to prevent a flash. Bento Ops & Dossier adds a subtle grid background and
+layered cards without changing page content or layout. The toggle announces
+the selected theme with a polite live region.
 
 ### Hash calculator
 
@@ -413,7 +415,7 @@ styles in every `.astro` component/page. Reproduce the following:
   `clamp(1rem, 4vw, 2rem)`. Standard section block spacing is
   `clamp(3.5rem, 9vw, 7rem)`.
 - Responsive breakpoints used by components: 40rem (footer/project related
-  layout), 84rem (desktop navigation), 60rem (two-column contact form).
+  layout), 68rem (desktop navigation), 60rem (two-column contact form).
 - Home hero has 56px grid background and repeating subtle scanlines. Cards use
   restrained border, lift, and shadow hover feedback. Respect
   `prefers-reduced-motion`; keyboard focus uses a visible two-pixel accent ring.
@@ -433,7 +435,7 @@ transitions, Markdown typography, print behavior, and color values.
   updates, and `aria-current`, `aria-pressed`, dialog/combobox/listbox semantics
   as appropriate.
 - Honor `prefers-reduced-motion`; avoid making content invisible without
-  JavaScript. Markdown body text must remain readable in both themes.
+  JavaScript. Markdown body text must remain readable in every theme.
 - Every route has a title, meta description, canonical link, Open Graph and
   Twitter tags, and shared `public/og.png` image (1200×630 metadata).
 - Home structured data is `Person`; article detail pages use `BlogPosting`;
@@ -505,7 +507,8 @@ transitions, Markdown typography, print behavior, and color values.
 8. Confirm all routes and assets load under `/My-Porfolio/`; check that
    `/projects/{id}`, `/writeups/{id}`, RSS, sitemap, and `404` exist in the
    generated static output.
-9. Manually verify at narrow and desktop widths; light/dark/system themes;
+9. Manually verify at narrow and desktop widths; light/dark/system/Bento Ops
+   & Dossier themes;
    keyboard-only navigation; reduced motion; filters; carousel; quiz restart;
    hash text/file modes; contact validation and fallback.
 
